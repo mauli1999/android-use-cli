@@ -1,0 +1,25 @@
+[project]
+name = "android-use"
+version = "0.1.0"
+description = "CLI for creating and running Android AI agents"
+readme = "README.md"
+requires-python = ">=3.9"
+authors = [{name = "Mauli"}]
+dependencies = [
+    "typer[all]",
+    "groq",
+    "python-dotenv",
+    "rich",
+    "jinja2",
+]
+
+[project.scripts]
+android-use = "android_use:app"
+
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+namespaces = false

@@ -1,0 +1,39 @@
+import typer
+from dotenv import load_dotenv
+from kernel import run_agent
+from rich.console import Console
+import sys
+from rich.traceback import install
+
+install()
+app = typer.Typer(help="CLI to run the android-use agent with specified goals and options.")
+console = Console()
+load_dotenv()
+
+@app.command("run")
+
+def run(
+    goal: str = typer.Argument(..., help="The goal for the agent to achieve."),
+    max_steps: int = typer.Option(15, "--max-steps", "-m", help="Maximum number of steps the agent can take."),
+    model: str = typer.Option("llama-3.3-70b-versatile", "--model", "-M", help="The language model to use."),
+    verbose: bool = typer.Option(False, "--verbose", "-v", help="Enable verbose output.")
+):
+    """
+    Run the android-use agent with the specified GOAL.
+
+    Example:
+        python cli.py run "Open the Settings app" --max-steps 10 --model "llama-3.3-70b-versatile" --verbose
+    """
+    try:
+        if verbose:
+            console.print(f"[bold green]Starting agent with model:[/bold green] {model}")
+            console.print(f"[bold green]Maximum steps allowed:[/bold green] {max_steps}")
+            console.print(f"[bold green]Goal:[/bold green] {goal}")
+        run_agent(goal=goal, max_steps=max_steps)
+    except KeyboardInterrupt:
+        console.print("[bold red]Agent stopped by user[/bold red]")
+        sys.exit(0)
+
+
+if __name__ == "__main__":
+    app()
